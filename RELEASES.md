@@ -1,5 +1,11 @@
 # Releases
 
+## Unreleased Changes
+
+### Changes
+
+- #120 Restrict CI workflow token permissions to read-only
+
 ## 2.0.5 (May 27th, 2026)
 
 ### Bug Fix
