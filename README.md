@@ -1,6 +1,6 @@
 # Dynamic Proto JavaScript
 
-Generates dynamic prototype methods for JavaScript objects (classes) by supporting method definition within their "class" constructor (like an instance version), this removes the need to expose internal properties on the instance (this) and the usage of ```ClassName.prototype.funcName()``` both of which result in better code minfication (smaller output) and therefore improved load times for your users.
+Generates dynamic prototype methods for JavaScript objects (classes) by supporting method definition within their "class" constructor (like an instance version), this removes the need to expose internal properties on the instance (this) and the usage of ```ClassName.prototype.funcName()``` both of which result in better code minification (smaller output) and therefore improved load times for your users.
 
 The dynamically generated prototype methods support class inheritance of any type, which means you can extend from base classes that use instance or prototype defined methods, you also don't need to add the normal boiler plate code to handle detecting, saving and calling any previous instance methods that you are overriding as support for this is provided automatically. 
 
@@ -17,11 +17,11 @@ The version 2.x is maintained on the default [main branch](https://github.com/mi
 [Github Documentation](https://microsoft.github.io/DynamicProto-JS/) includes [typedoc API references](https://microsoft.github.io/DynamicProto-JS/typedoc/index.html).
 
 ## Removing / Hiding internal properties from instance
-By defining the properties / methods within the constructors closure, each instance can contain or define internal state in the form of properties which it does not have to expose publically as each defined "public" instance method has direct access to this define state within the context/scope of the closure method. 
+By defining the properties / methods within the constructor's closure, each instance can contain or define internal state in the form of properties which it does not have to expose publicly as each defined "public" instance method has direct access to this defined state within the context/scope of the closure method. 
 
-While this does require some additional CPU and memory at the point of creating each instance object this is designed to be as minimal as possible and should be outwayed by the following advantages :-
+While this does require some additional CPU and memory at the point of creating each instance object this is designed to be as minimal as possible and should be outweighed by the following advantages :-
 
-* Avoids polluting the instance (this) namespace with internal values that can cause issues with inheritence for base/super classes or even derived classes that extend your class.
+* Avoids polluting the instance (this) namespace with internal values that can cause issues with inheritance for base/super classes or even derived classes that extend your class.
 * Smaller code as the internal properties and methods when defined within the instance can be minified.
 * As the resulting generated code can be better minified this *should* result in a smaller minified result and therefore better load times for your users. 
 
@@ -91,7 +91,7 @@ The minified version of this adds a negligible amount of code and loadtime to yo
 
 ## Example usage and resulting minified code
 
-In this first example of code that is typically emitted by TypeScript it contains several references to the Classname.prototype and "this" references, both of which cannot be minfied.
+In this first example of code that is typically emitted by TypeScript it contains several references to the Classname.prototype and "this" references, both of which cannot be minified.
 
 ```Javascript
 var NormalClass = /** @class */ (function () {
@@ -159,11 +159,11 @@ var DynamicClass=function n(){dynamicProto(n,this,function(n,o){n.property1=[],n
 
 While this helper was created to support better minification for generated code via TypeScript code, it is not limited to only being used from within TypeScript, you can use the helper function directly in the same way as the examples above.
 
-As with including any additional code into your project there are trade offs that you need to make, including if you are looking at this helper, one of the primary items is the overall size of the additional code that you will be including vs the minification gains that you *may* obtained. This project endeavours to keep it's impact (bytes) as small as possible while supporting you to create readable and maintainable code that will create a smaller minified output.
+As with including any additional code into your project there are trade offs that you need to make, including if you are looking at this helper, one of the primary items is the overall size of the additional code that you will be including vs the minification gains that you *may* obtain. This project endeavours to keep its impact (bytes) as small as possible while supporting you to create readable and maintainable code that will create a smaller minified output.
 
-In most cases when creating JavaScript to support better minfication, when your code doesn't expose or provide a lot of public methods or only uses un-minifiable "names" less than 2 times, then you may not see enough potential gains to counteract the additional bytes required from the helper code. However, for any significant project you should.
+In most cases when creating JavaScript to support better minification, when your code doesn't expose or provide a lot of public methods or only uses un-minifiable "names" less than 2 times, then you may not see enough potential gains to counteract the additional bytes required from the helper code. However, for any significant project you should.
 
-So at the end of the day, if you are creating JS classes directly you *should* be able to create a simplier one-off solution that would result in smaller output (total bytes). This is how this project started, but, once we had several of these one-off solutions it made more sense to build it once.
+So at the end of the day, if you are creating JS classes directly you *should* be able to create a simpler one-off solution that would result in smaller output (total bytes). This is how this project started, but, once we had several of these one-off solutions it made more sense to build it once.
 
 ## Performance optimizations (from v1.1)
 

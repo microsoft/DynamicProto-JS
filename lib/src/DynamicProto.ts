@@ -68,13 +68,13 @@ const DynBaseProtoFuncs = '_dynBaseFuncs';
 const DynClassNamePrefix = '_dynCls$';
  
 /**
- * A tag which is used to check if we have already to attempted to set the instance function if one is not present
+ * A tag which is used to check if we have already attempted to set the instance function if one is not present
  * @ignore
  */
 const DynInstChkTag = '_dynInstChk';
  
 /**
- * A tag which is used to check if we are allows to try and set an instance function is one is not present. Using the same 
+ * A tag which is used to check if we are allowed to try and set an instance function if one is not present. Using the same 
  * tag name as the function level but a different const name for readability only.
  */
 const DynAllowInstChkTag = DynInstChkTag;
