@@ -19,7 +19,7 @@ function isSourceMapEnabled(options:any) {
 }
 
 // Need to mock this rather than rely on JavaScript String.prototype.padEnd() as it doesn't always
-// exists in the build / test infrastructure
+// exist in the build / test infrastructure
 function padEnd(input:string, len:number, fill:string) {
   let value = input||"";
   while (value.length < len) {
